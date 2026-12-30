@@ -1,0 +1,20 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSA DISKAL · Praktikum</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="styles.css">
+<body><aside><div class="brand"><img src="logo-diskal.png" width="52" alt=""><div>RSA DISKAL<small>KRIPTOGRAFI RSA</small></div></div>
+<nav><a href="#home">Beranda</a><a href="#keys">Kunci saya</a><a href="#encrypt">Enkripsi</a><a href="#decrypt">Dekripsi</a><a href="#lab">Eksperimen</a><a href="#guide">Panduan</a></nav></aside>
+<main><header><strong id="title">Beranda</strong><span id="state">Belum ada kunci</span></header><article>
+<section id="home"><small>APLIKASI KRIPTOGRAFI</small><h1>RSA <em>DISKAL.</em></h1>
+<p>Kirim pesan pendek dengan kunci publik. Buka kembali di tab yang memiliki kunci privatnya.</p>
+<div class="cards"><a href="#keys"><b>Kunci saya</b>Buat dan salin kunci publik</a><a href="#encrypt"><b>Enkripsi teks</b>Gunakan kunci penerima</a><a href="#decrypt"><b>Dekripsi</b>Baca pesan di tab asal</a></div>
+<div class="panel"><h3>Latihan dua tab</h3><p>Buat kunci di tab pertama. Salin kunci publik ke tab kedua dan gunakan untuk mengenkripsi pesan. Bawa hasilnya kembali ke tab pertama.</p><a href="#guide">Baca panduan →</a></div></section>
+<section hidden id="keys"><small>RSA-OAEP · 2048 BIT</small><h2>Kunci saya</h2><div class="panel">
+<p>Kunci privat hanya tersedia di tab ini. Memuat ulang atau menutup tab akan menghapus akses ke kunci tersebut.</p>
+<button id="generate">Buat pasangan kunci</button><label>Kunci publik · PEM<textarea readonly id="pub" rows="10"></textarea></label><button data-copy="pub">Salin kunci publik</button> <a href="#encrypt">Enkripsi teks →</a></div></section>
+<section hidden id="encrypt"><small>RSA-OAEP · SHA-256</small><h2>Enkripsi</h2><div class="pair"><div class="panel">
+<label>Kunci publik penerima · PEM<textarea rows="6" id="recipient" placeholder="Tempel kunci publik penerima"></textarea></label><button class="light" id="own">Pakai kunci saya</button>
+<label>Pesan · <span id="size">0 / 190 byte</span><textarea rows="4" id="message" placeholder="Tulis pesan pendek"></textarea></label><button id="seal">Enkripsi teks</button></div>
+<div class="panel"><label>Hasil enkripsi · Base64<textarea id="cipher" readonly rows="12"></textarea></label><button data-copy="cipher">Salin hasil</button> <button class="light" id="test">Uji dekripsi</button></div></div></section>
+<section hidden id="decrypt"><small>KUNCI PRIVAT TAB INI</small><h2>Dekripsi</h2><div class="pair"><div class="panel"><label>Pesan terenkripsi · Base64<textarea id="input" rows="10"></textarea></label><button id="open">Dekripsi teks</button></div><div class="panel"><label>Pesan asli<textarea id="plain" readonly rows="10"></textarea></label><button data-copy="plain">Salin teks</button></div></div></section>
+<section hidden id="lab"><small>EKSPERIMEN</small><h2>Dua enkripsi, satu pesan</h2><p>RSA-OAEP menggunakan pengacakan. Bandingkan dua hasil enkripsi dan periksa apakah keduanya kembali ke teks yang sama.</p><div class="panel"><label>Pesan contoh<input id="sample" value="KRIPTO"></label><button id="run">Jalankan eksperimen</button><p id="verdict"></p><div class="pair"><label>Hasil A<textarea rows="9" id="one" readonly></textarea></label><label>Hasil B<textarea rows="9" id="two" readonly></textarea></label></div></div></section>
+<section hidden id="guide"><small>PETUNJUK</small><h2>Panduan singkat</h2><div class="panel"><h3>1. Penerima membuat kunci</h3><p>Buka Kunci saya di tab A. Buat pasangan kunci lalu salin kunci publik. Biarkan tab A tetap terbuka.</p><h3>2. Pengirim mengenkripsi</h3><p>Di tab B buka Enkripsi. Tempel kunci publik A, tulis pesan latihan hingga 190 byte UTF-8 dan klik Enkripsi teks.</p><h3>3. Penerima membaca</h3><p>Salin hasil Base64 ke Dekripsi di tab A. Klik Dekripsi teks. Gunakan menu samping saat berpindah halaman agar kunci tetap tersedia.</p><a href="#keys">Mulai latihan →</a></div></section>
+<p role="status" id="notice"></p></article></main><script src="app.js"></script></body></html>
